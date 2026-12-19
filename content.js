@@ -1,7 +1,7 @@
 // 教學章節（純資料）。畫面怎麼長在 app.js，判斷規則在 rules.js。
 // 整理自 mattpocock/skills（MIT 授權）的 README、ask-matt 與 docs，改寫成繁體中文白話版。
 
-const S = (id, label) => `<a href="#skill/${id}"><code>/${id}</code></a>${label ? " " + label : ""}`;
+const S = (id, label) => `<a href="#skill/${id}" title="點一下看技能原文"><code>/${id}</code></a>${label ? " " + label : ""}`;
 
 window.CHAPTERS = [
   {

@@ -1,0 +1,6 @@
+{
+  "description": "一場毫不留情的追問，用來把計畫或設計磨得更清楚，同時一邊進行一邊建立文件（ADR 和詞彙表）。",
+  "blocks": [
+    "呼叫 Skill 工具兩次，分別呼叫「grilling」和「domain-modeling」。"
+  ]
+}

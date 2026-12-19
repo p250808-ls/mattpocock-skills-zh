@@ -1,0 +1,6 @@
+{
+  "description": "停。剛才那則訊息我沒看懂：請重新說明一次。",
+  "blocks": [
+    "等等，我不懂你現在進行到哪裡了。請重新說明一次：給我一點背景脈絡，用 ASD-STE100 簡化技術英語（Simplified Technical English）來講，並使用 `GLOSSARY.md` 裡的通用語言（ubiquitous language）（如果這個 repo 有不只一份，就照著 `GLOSSARY-MAP.md` 找到正確的那一份）。"
+  ]
+}

@@ -31,12 +31,28 @@
   </nav>
   <main id="main" tabindex="-1"></main>
 </div>
+<dialog class="skill-dialog" id="skillDialog" aria-labelledby="sdTitle">
+  <div class="sd-head">
+    <h3 id="sdTitle"></h3>
+    <button class="sd-close" id="sdClose" aria-label="關閉">✕</button>
+  </div>
+  <div class="sd-langs" role="group" aria-label="顯示語言">
+    <button data-lang="zh">中文</button>
+    <button data-lang="en">English</button>
+    <button data-lang="both">中英對照</button>
+  </div>
+  <div class="sd-body" id="sdBody"></div>
+  <div class="sd-foot" id="sdFoot"></div>
+</dialog>
 <script src="content.js"></script>
 <script src="data/skills-a.js"></script>
 <script src="data/skills-b.js"></script>
 <script src="data/skills-c.js"></script>
 <script src="data/reference.js"></script>
+<script src="data/original-en.js"></script>
+<script src="data/original-zh.js"></script>
 <script src="rules.js"></script>
+<script src="original.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
