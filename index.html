@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt Pocock Skills 中文教學</title>
+<meta name="description" content="用白話繁體中文學會 Matt Pocock 的 AI 開發技能（agent skills）：主流程、每個技能怎麼用、該選哪一個。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="開啟目錄">☰</button>
+  <a class="brand" href="#intro"><span class="logo">M</span> Matt Pocock Skills 中文教學</a>
+  <div class="progress" title="章節測驗完成進度">
+    <div class="bar"><div class="fill" id="progressFill"></div></div>
+    <span id="progressText"></span>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="目錄">
+    <div class="nav-group">章節</div>
+    <ul id="chapterNav"></ul>
+    <div class="nav-group">查詢工具</div>
+    <ul>
+      <li><a href="#tool-path" data-id="tool-path"><span class="num">⇢</span>我現在該走哪條路？</a></li>
+      <li><a href="#skills" data-id="skills"><span class="num">▦</span>技能圖鑑（39 個）</a></li>
+      <li><a href="#tool-finder" data-id="tool-finder"><span class="num">?</span>情境找技能</a></li>
+      <li><a href="#glossary" data-id="glossary"><span class="num">字</span>名詞小辭典</a></li>
+    </ul>
+    <button class="reset" id="resetBtn">清除我的進度</button>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script src="content.js"></script>
+<script src="data/skills-a.js"></script>
+<script src="data/skills-b.js"></script>
+<script src="data/skills-c.js"></script>
+<script src="data/reference.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
