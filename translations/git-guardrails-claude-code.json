@@ -1,0 +1,31 @@
+{
+  "description": "設定 Claude Code 的掛鉤（hooks），在危險的 git 指令（push、reset --hard、clean、branch -D 等）執行之前就把它們擋下。當使用者想防止破壞性的 git 操作、加上 git 安全掛鉤，或在 Claude Code 中封鎖 git push/reset 時使用。",
+  "blocks": [
+    "# 設定 Git 護欄",
+    "設定一個 PreToolUse 掛鉤，在 Claude 執行危險的 git 指令之前攔截並封鎖它們。",
+    "## 會被封鎖的指令",
+    "- `git push`（所有變體，包括 `--force`）\n- `git reset --hard`\n- `git clean -f` / `git clean -fd`\n- `git branch -D`\n- `git checkout .` / `git restore .`",
+    "被封鎖時，Claude 會看到一則訊息，告訴它沒有權限使用這些指令。",
+    "## 步驟",
+    "### 1. 詢問範圍",
+    "問使用者：要安裝在**只有這個專案**（`.claude/settings.json`），還是**所有專案**（`~/.claude/settings.json`）？",
+    "### 2. 複製掛鉤指令稿",
+    "隨附的指令稿位於：[scripts/block-dangerous-git.sh](scripts/block-dangerous-git.sh)",
+    "依範圍把它複製到目標位置：",
+    "- **專案**：`.claude/hooks/block-dangerous-git.sh`\n- **全域**：`~/.claude/hooks/block-dangerous-git.sh`",
+    "用 `chmod +x` 讓它可以執行。",
+    "### 3. 把掛鉤加進設定",
+    "加到對應的設定檔中：",
+    "**專案**（`.claude/settings.json`）：",
+    "```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/block-dangerous-git.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```",
+    "**全域**（`~/.claude/settings.json`）：",
+    "```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"~/.claude/hooks/block-dangerous-git.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```",
+    "如果設定檔已經存在，就把掛鉤合併進現有的 `hooks.PreToolUse` 陣列。不要覆寫其他設定。",
+    "### 4. 詢問是否要自訂",
+    "問使用者是否要在封鎖清單中新增或移除任何模式。依此編輯複製過去的指令稿。",
+    "### 5. 驗證",
+    "執行一個快速測試：",
+    "```bash\necho '{\"tool_input\":{\"command\":\"git push origin main\"}}' | <path-to-script>\n```",
+    "應該以結束代碼 2 結束，並在 stderr 印出 BLOCKED 訊息。"
+  ]
+}

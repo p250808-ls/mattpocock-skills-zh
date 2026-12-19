@@ -5,7 +5,7 @@
   const skills = window.SKILLS || [];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const skillLink = (id) => `<a href="#skill/${esc(id)}"><code>/${esc(id)}</code></a>`;
+  const skillLink = (id) => `<a href="#skill/${esc(id)}" title="點一下看技能原文"><code>/${esc(id)}</code></a>`;
 
   const loadDone = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } };
   const saveDone = (ids) => localStorage.setItem(STORE, JSON.stringify(ids));
@@ -116,7 +116,7 @@
 <article class="chapter">
   <div class="eyebrow">查詢工具</div>
   <h1>技能圖鑑</h1>
-  <p class="lead">${skills.length} 個技能，點進去看白話說明、步驟、範例和常見問題。</p>
+  <p class="lead">${skills.length} 個技能，點進去看白話說明、步驟、範例和常見問題。解說頁最下面可以看原文。</p>
   <input id="catQuery" type="search" placeholder="搜尋，例如：bug、規格、看不懂、測試" value="${esc(catalogState.query)}">
   <div class="chips" id="catBucket">${bucketChips.map(([k, t]) => `<button class="chip${catalogState.bucket === k ? " on" : ""}" data-k="${k}">${esc(t)}</button>`).join("")}</div>
   <div class="chips" id="catInvoke">${invokeChips.map(([k, t]) => `<button class="chip${catalogState.invoke === k ? " on" : ""}" data-k="${k}">${esc(t)}</button>`).join("")}</div>
@@ -171,9 +171,12 @@
   ${s.worksIf && s.worksIf.length ? `<h2>怎麼看出它有在正常運作</h2><ul class="checklist">${s.worksIf.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
   ${s.faq && s.faq.length ? `<h2>常見問題</h2><div class="faq">${s.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div>` : ""}
   ${rel.length ? `<h2>相關技能</h2><p class="related">${rel.map(skillLink).join("")}</p>` : ""}
-  <p class="small">原文：<a href="${src}" target="_blank" rel="noopener">${esc(s.bucket)}/${esc(s.id)}/SKILL.md</a>（英文）</p>
+  <h2>原文</h2>
+  <p><button class="btn" id="openOriginal">看技能原文（中文／English／中英對照）</button></p>
+  <p class="small">GitHub 原始檔：<a href="${src}" target="_blank" rel="noopener">${esc(s.bucket)}/${esc(s.id)}/SKILL.md</a></p>
 </article>`;
     addCopyButtons();
+    $("#openOriginal").addEventListener("click", () => window.SkillPopup.open(s.id));
   }
 
   // ---------- 我現在該走哪條路？ ----------

@@ -68,5 +68,39 @@
     return list.reduce((acc, s) => ((acc[s[key]] = (acc[s[key]] || 0) + 1), acc), {});
   }
 
-  window.Rules = { BUCKETS, BUCKET_ORDER, gradeQuiz, filterSkills, findSkill, relatedSkills, searchFinder, searchGlossary, pathStep, progress, countBy };
+
+  // ---- 技能原文視窗 ----
+  const LANGS = ["zh", "en", "both"];
+  function normalizeLang(v) {
+    return LANGS.includes(v) ? v : "zh";
+  }
+
+  // 「#skill/tdd」這種連結回傳 "tdd"；不是技能連結就回傳 null。
+  function skillIdFromHref(href) {
+    const m = String(href || "").match(/^#skill\/([a-z0-9-]+)$/);
+    return m ? m[1] : null;
+  }
+
+  // 英文段落和中文段落一對一配成一列；缺翻譯的段落中文欄留空。
+  function pairBlocks(en, zh) {
+    const e = (en && en.blocks) || [];
+    const z = (zh && zh.blocks && zh.blocks.length === e.length) ? zh.blocks : [];
+    return e.map((block, i) => ({ en: block, zh: z[i] || "" }));
+  }
+
+  // SKILL.md 裡的相對連結（./REFERENCE.md、../tdd/SKILL.md）換成 GitHub 上的完整網址。
+  function resolveSkillLink(bucket, id, url) {
+    const u = String(url || "");
+    if (/^(https?:|mailto:)/.test(u)) return u;
+    const base = "https://github.com/mattpocock/skills/blob/main/";
+    if (u.startsWith("#")) return base + ["skills", bucket, id, "SKILL.md"].join("/") + u;
+    const parts = ["skills", bucket, id];
+    for (const seg of u.split("/")) {
+      if (seg === "" || seg === ".") continue;
+      if (seg === "..") parts.pop(); else parts.push(seg);
+    }
+    return base + parts.join("/");
+  }
+
+  window.Rules = { BUCKETS, BUCKET_ORDER, gradeQuiz, filterSkills, findSkill, relatedSkills, searchFinder, searchGlossary, pathStep, progress, countBy, normalizeLang, skillIdFromHref, pairBlocks, resolveSkillLink };
 })();
