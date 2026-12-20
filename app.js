@@ -75,12 +75,11 @@
       const r = Rules.gradeQuiz(c, Number(b.dataset.k));
       document.querySelectorAll("#quiz .opts button").forEach((x) => x.classList.remove("right", "wrong"));
       b.classList.add(r.correct ? "right" : "wrong");
-      $("#feedback").innerHTML = `<b>${r.correct ? "答對了！" : "再想想看。"}</b> ${r.correct ? esc(r.why) : "提示：回頭看看本章的重點。"}`;
+      const fb = Rules.quizFeedback(r.correct);
+      $("#feedback").innerHTML = `<b>${fb.title}</b> ${fb.showWhy ? esc(r.why) : fb.hint}`;
       $("#feedback").className = "feedback " + (r.correct ? "ok" : "no");
-      if (r.correct) {
-        const ids = loadDone();
-        if (!ids.includes(c.id)) { ids.push(c.id); saveDone(ids); renderNav(); markActive(c.id); }
-      }
+      const before = loadDone(), after = Rules.markDone(before, c.id, r.correct);
+      if (after !== before) { saveDone(after); renderNav(); markActive(c.id); }
     }));
   }
 
