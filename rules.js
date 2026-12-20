@@ -13,6 +13,17 @@
     return { correct, why: chapter.quiz.why, answer: chapter.quiz.answer };
   }
 
+  // 測驗回饋：答對、答錯各顯示什麼。
+  function quizFeedback(correct) {
+    return correct ? { title: "答對了！", showWhy: true } : { title: "再想想看。", showWhy: false, hint: "提示：回頭看看本章的重點。" };
+  }
+
+  // 答對才把這一章記成完成；已經完成的不重複記。
+  function markDone(doneIds, chapterId, correct) {
+    const ids = doneIds || [];
+    return correct && !ids.includes(chapterId) ? ids.concat(chapterId) : ids;
+  }
+
   // 依分類、觸發方式、關鍵字篩選技能，並依分類順序排列。
   function filterSkills(list, opts) {
     const o = opts || {};
@@ -102,5 +113,5 @@
     return base + parts.join("/");
   }
 
-  window.Rules = { BUCKETS, BUCKET_ORDER, gradeQuiz, filterSkills, findSkill, relatedSkills, searchFinder, searchGlossary, pathStep, progress, countBy, normalizeLang, skillIdFromHref, pairBlocks, resolveSkillLink };
+  window.Rules = { BUCKETS, BUCKET_ORDER, gradeQuiz, quizFeedback, markDone, filterSkills, findSkill, relatedSkills, searchFinder, searchGlossary, pathStep, progress, countBy, normalizeLang, skillIdFromHref, pairBlocks, resolveSkillLink };
 })();

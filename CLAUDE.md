@@ -46,15 +46,20 @@
 
 ## 指令
 
-這個專案不是 Python：上面提到的 pytest、mutmut、中文報表（`tools/report.py`）、規格變異測試，**還沒有接上**。
-規格（`specs/*.feature`）目前是合約和檢查清單，還不會自動執行；接上自動執行之前，不可以說「規格全綠」。
+這個專案是 JavaScript，不是 Python：規格用 cucumber-js 執行，中文報表是 `tools/report.cjs`，規格變異測試是 `tools/spec-mutation.cjs`。
+起手包的 pytest、mutmut、ruff 不適用。網站本身是純靜態，`npm` 只用來裝檢查工具。
 
 ```bash
-node tools/check.cjs <mattpocock/skills 的 skills 資料夾>          # 檢查全部資料和判斷規則
-node tools/build-original.mjs <mattpocock/skills 的 skills 資料夾> # 原文更新時，重新產生原文與翻譯資料
+npm ci                                                                     # 第一次，安裝檢查工具
+mkdir -p reports && node tools/check.cjs <mattpocock/skills 的 skills 資料夾> | tee reports/check.txt   # 資料與規則檢查
+npx cucumber-js                                                            # 規格
+node tools/spec-mutation.cjs                                               # 規格變異測試
+node tools/report.cjs                                                      # 中文報表（存成 reports/報表.md）
+node tools/build-original.mjs <mattpocock/skills 的 skills 資料夾>          # 原文更新時，重新產生原文與翻譯資料
 ```
 
-改完一律跑 `tools/check.cjs`，把輸出貼給使用者；畫面有改，也要在瀏覽器實際打開確認（桌面和手機寬度）。
+改完一律跑上面四項檢查，把中文報表貼給使用者；畫面有改，也要在瀏覽器實際打開確認（桌面和手機寬度）。
+GitHub 上每個 PR 都會自動跑同樣的檢查（`.github/workflows/ci.yml`，工作名稱「規格與資料檢查」）。
 
 ## 結構
 
@@ -63,4 +68,6 @@ node tools/build-original.mjs <mattpocock/skills 的 skills 資料夾> # 原文�
 - `app.js`、`original.js`、`index.html`、`style.css`：畫面
 - `content.js`、`data/skills-*.js`、`data/reference.js`：教學內容
 - `translations/*.json`：技能原文的中文翻譯，和英文一段對一段；`data/original-*.js` 是自動產生的，不要手改
+- `tests/steps/`：規格的步驟（你的），只拿「」裡的字和 `rules.js` 的結果比對
 - `tools/check.cjs`：資料與規則檢查；`tools/build-original.mjs`：產生原文資料
+- `tools/report.cjs`：中文報表；`tools/spec-mutation.cjs`：規格變異測試；`.github/workflows/ci.yml`：自動關卡；`cucumber.json`：規格執行設定

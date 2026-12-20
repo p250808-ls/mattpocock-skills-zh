@@ -1,0 +1,13 @@
+{
+  "name": "mattpocock-skills-zh",
+  "private": true,
+  "description": "Matt Pocock Skills 中文教學網站的自動檢查（網站本身是純靜態，不需要安裝）",
+  "scripts": {
+    "spec": "cucumber-js",
+    "spec-mutation": "node tools/spec-mutation.cjs",
+    "report": "node tools/report.cjs"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0"
+  }
+}

@@ -1,0 +1,51 @@
+# 自動關卡：每次開 PR、推到 main，都跑資料檢查、規格、規格變異測試，並產生中文報表。
+# 中文報表在 GitHub 這次檢查的 Summary 頁。任何一項沒過，這個檢查就是紅的。
+name: 自動檢查
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 規格與資料檢查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下載技能原文（mattpocock/skills，網站對應的版本）
+        uses: actions/checkout@v4
+        with:
+          repository: mattpocock/skills
+          ref: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+          path: upstream
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 安裝檢查工具
+        run: npm ci
+
+      - name: 資料與規則檢查
+        continue-on-error: true
+        run: |
+          mkdir -p reports
+          node tools/check.cjs upstream/skills | tee reports/check.txt
+
+      - name: 規格
+        continue-on-error: true
+        run: npx cucumber-js
+
+      - name: 規格變異測試
+        continue-on-error: true
+        run: node tools/spec-mutation.cjs --out reports/spec-mutation.json
+
+      - name: 中文報表（任何一項沒過就算失敗）
+        if: always()
+        run: node tools/report.cjs
