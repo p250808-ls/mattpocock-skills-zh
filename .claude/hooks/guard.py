@@ -33,13 +33,16 @@ from pathlib import Path
 # ---- 哪些檔案是規格或關卡（路徑一律先轉小寫、反斜線換成 /）----
 SPEC = re.compile(r"(\.feature$|(^|/)ux/.+\.json$)")
 TEST_CONFIG = r"\.coveragerc|\.?pytest\.ini|setup\.cfg|tox\.ini|conftest\.py"
+# 這個專案是 JavaScript：檢查工具是 tools/ 底下的 .cjs、cucumber 設定和 npm 的套件清單
+JS_GATES = r"tools/report\.cjs$|tools/spec-mutation\.cjs$|tools/check\.cjs$|cucumber\.json$|package\.json$|package-lock\.json$"
 GATES = re.compile(
     r"(^|/)(\.github/workflows/|\.claude/|pyproject\.toml$|tools/report\.py$|tools/spec_mutation\.py$|claude\.md$|"
-    r"(" + TEST_CONFIG + r")$)"
+    + JS_GATES + r"|(" + TEST_CONFIG + r")$)"
 )
 # 指令裡提到這些字，就當成「可能動到規格或關卡」
 MENTION = re.compile(
     r"\.feature|ux/|\.github|\.claude|pyproject\.toml|report\.py|spec_mutation\.py|guard\.py|settings(\.local)?\.json|claude\.md|"
+    r"report\.cjs|spec-mutation\.cjs|check\.cjs|cucumber\.json|package(-lock)?\.json|"
     + TEST_CONFIG
 )
 
@@ -184,6 +187,17 @@ def spec_mutation_safe(args: list[str], cwd: Path, protected: set[str], project:
     return not any(is_protected(v) or hits_for(v, cwd, protected, project) for v in values)
 
 
+def cucumber_safe(args: list[str], cwd: Path, protected: set[str], project: Path) -> bool:
+    """跑規格是安全的，除非把結果檔（--format json:X 或 --format=json:X）指到規格或關卡上。"""
+    values = option_values(args) + [re.sub(r"^[a-z-]+:", "", a) for a in args if re.match(r"^[a-z-]+:", a)]
+    return not any(is_protected(v) or hits_for(v, cwd, protected, project) for v in values)
+
+
+def files_safe(args: list[str], cwd: Path, protected: set[str], project: Path) -> bool:
+    """tee、mkdir 這類只寫到自己指定的地方：指定的地方不是規格或關卡就安全。"""
+    return not any(is_protected(a) or hits_for(a, cwd, protected, project) for a in args if not a.startswith("-"))
+
+
 def read_only(tokens: list[str], cwd: Path = Path("."), protected: frozenset | set = frozenset(),
               project: Path = Path(".")) -> bool:
     """這一段確定不會改檔案嗎？不確定就回傳 False。"""
@@ -207,6 +221,14 @@ def read_only(tokens: list[str], cwd: Path = Path("."), protected: frozenset | s
         return not any(a.startswith("-i") or a.startswith("--in-place") for a in args)
     if name == "find":
         return not any(a in ("-delete", "-exec", "-execdir", "-ok", "-okdir", "-fprint", "-fprintf") for a in args)
+    if name in ("tee", "mkdir"):
+        return files_safe(args, cwd, protected, project)
+    if name == "npx" and args and args[0] == "cucumber-js":
+        return cucumber_safe(args[1:], cwd, protected, project)
+    if name == "node":
+        if args and norm(args[0]).endswith("tools/spec-mutation.cjs"):
+            return spec_mutation_safe(args[1:], cwd, protected, project)
+        return bool(args) and norm(args[0]).endswith(("tools/report.cjs", "tools/check.cjs"))
     if name == "ruff":
         return bool(args) and args[0] == "check" and "--fix" not in args
     if name == "mutmut":
@@ -462,7 +484,8 @@ def decide(event: dict, project: Path | None = None, protected: set[str] | None 
 
 # ---- 事後檢查：記下動作前規格和關卡檔案的內容，動作後比對 ----
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "mutants", "spec-mutants", "__pycache__", ".pytest_cache",
-             ".ruff_cache", ".mypy_cache", ".hypothesis"}
+             ".ruff_cache", ".mypy_cache", ".hypothesis",
+             "reports"}                      # 檢查產生的報表（例如 reports/cucumber.json 不是 cucumber 的設定檔）
 
 
 def snapshot(project: Path) -> dict[str, str]:
