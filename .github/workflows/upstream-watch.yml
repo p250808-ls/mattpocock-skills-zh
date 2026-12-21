@@ -1,0 +1,25 @@
+# 每週檢查原作者 mattpocock/skills 有沒有更新。
+# 有更新就開一張「原作者的技能有更新」議題並 @ 倉庫主人（GitHub 會寄通知）；網站同步後自動關掉。
+# 也可以到 Actions 頁籤選這個工作，按 Run workflow 立刻檢查一次。
+name: 每週檢查原作者更新
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # 每週一 09:00（台灣時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    name: 檢查原作者更新
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 比對版本，有更新就通知
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/check-upstream.sh
