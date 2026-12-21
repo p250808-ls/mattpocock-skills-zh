@@ -52,7 +52,7 @@
 ```bash
 npm ci                                                                     # 第一次，安裝檢查工具
 mkdir -p reports && node tools/check.cjs <mattpocock/skills 的 skills 資料夾> | tee reports/check.txt   # 資料與規則檢查
-npx cucumber-js                                                            # 規格
+npx cucumber-js                                                            # 規格（畫面規格會用電腦上的 Edge／Chrome 自動操作網站）
 node tools/spec-mutation.cjs                                               # 規格變異測試
 node tools/report.cjs                                                      # 中文報表（存成 reports/報表.md）
 node tools/build-original.mjs <mattpocock/skills 的 skills 資料夾>          # 原文更新時，重新產生原文與翻譯資料
@@ -60,6 +60,7 @@ node tools/build-original.mjs <mattpocock/skills 的 skills 資料夾>          
 
 改完一律跑上面四項檢查，把中文報表貼給使用者；畫面有改，也要在瀏覽器實際打開確認（桌面和手機寬度）。
 GitHub 上每個 PR 都會自動跑同樣的檢查（`.github/workflows/ci.yml`，工作名稱「規格與資料檢查」）。
+畫面規格 `specs/畫面.feature` 用 playwright-core 開電腦上已經裝好的瀏覽器（Windows 用 Edge，其他用 Chrome；可用環境變數 E2E_BROWSER 指定），每個場景結束再跑 axe 無障礙檢查。
 
 ## 結構
 
@@ -68,6 +69,7 @@ GitHub 上每個 PR 都會自動跑同樣的檢查（`.github/workflows/ci.yml`�
 - `app.js`、`original.js`、`index.html`、`style.css`：畫面
 - `content.js`、`data/skills-*.js`、`data/reference.js`：教學內容
 - `translations/*.json`：技能原文的中文翻譯，和英文一段對一段；`data/original-*.js` 是自動產生的，不要手改
-- `tests/steps/`：規格的步驟（你的），只拿「」裡的字和 `rules.js` 的結果比對
+- `tests/steps/`：規格的步驟（你的），只拿「」裡的字和 `rules.js` 的結果比對；`畫面.steps.cjs` 是畫面規格的瀏覽器步驟，設計上的說法對到網站實際位置的對照表也在這裡
+- `ux/設計.json`：畫面設計檔（設計工作台匯出的，使用者的）
 - `tools/check.cjs`：資料與規則檢查；`tools/build-original.mjs`：產生原文資料
 - `tools/report.cjs`：中文報表；`tools/spec-mutation.cjs`：規格變異測試；`.github/workflows/ci.yml`：自動關卡；`cucumber.json`：規格執行設定

@@ -81,16 +81,24 @@
   }
 
   function open(id) {
-    if (!EN[id]) return false;
     current = id;
     const card = (window.SKILLS || []).find((s) => s.id === id);
     $("#sdTitle").innerHTML = `<code>/${esc(id)}</code>${card ? `<span>${esc(card.zh)}</span>` : ""}`;
-    const src = `https://github.com/mattpocock/skills/blob/main/skills/${encodeURIComponent(EN[id].bucket)}/${encodeURIComponent(id)}/SKILL.md`;
     const onDetail = decodeURIComponent(location.hash) === "#skill/" + id;
-    $("#sdFoot").innerHTML = `${onDetail ? "" : `<a href="#skill/${esc(id)}" class="sd-detail">看白話解說頁 →</a>`}
-      <a href="${src}" target="_blank" rel="noopener">GitHub 原始檔 ↗</a>
-      <span class="sd-ver">版本 ${esc(window.ORIGINAL_SOURCE || "")}</span>`;
-    render();
+    const detail = onDetail ? "" : `<a href="#skill/${esc(id)}" class="sd-detail">看白話解說頁 →</a>`;
+    // 錯誤狀態（ux/設計.json）：找不到原文時，不跳走，在視窗裡說明原因。
+    $(".sd-langs").hidden = !EN[id];
+    if (EN[id]) {
+      const src = `https://github.com/mattpocock/skills/blob/main/skills/${encodeURIComponent(EN[id].bucket)}/${encodeURIComponent(id)}/SKILL.md`;
+      $("#sdFoot").innerHTML = `${detail}
+        <a href="${src}" target="_blank" rel="noopener">GitHub 原始檔 ↗</a>
+        <span class="sd-ver">版本 ${esc(window.ORIGINAL_SOURCE || "")}</span>`;
+      render();
+    } else {
+      $("#sdFoot").innerHTML = detail;
+      $("#sdBody").className = "sd-body";
+      $("#sdBody").innerHTML = `<p class="sd-error" role="alert">找不到這個技能的原文。可以先看白話解說頁。</p>`;
+    }
     $("#skillDialog").showModal();
     $("#sdBody").scrollTop = 0;
     return true;
