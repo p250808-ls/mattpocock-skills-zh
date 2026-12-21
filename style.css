@@ -211,6 +211,8 @@ ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 6px
 .sd-body .tbl { font-size: 14px; margin: 0 0 10px; }
 .sd-desc { font-weight: 600; background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; }
 .sd-note { color: var(--no); font-size: 14px; }
+.sd-error { color: var(--no); font-weight: 600; background: #fdecec; border-radius: 8px; padding: 10px 12px; }
+.sd-langs[hidden] { display: none; }
 .sd-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; border-bottom: 1px dashed var(--line); padding: 8px 0 0; }
 .sd-row:last-child { border-bottom: 0; }
 .sd-heads { position: sticky; top: -10px; background: var(--paper); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .04em; padding: 8px 0 6px; z-index: 1; }
