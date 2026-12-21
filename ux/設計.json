@@ -1,0 +1,214 @@
+{
+  "v": 1,
+  "title": "技能原文視窗：讀章節時直接看技能原文",
+  "screens": [
+    {
+      "id": "s_chapter",
+      "name": "章節頁",
+      "states": {
+        "正常": [
+          {
+            "id": "c001",
+            "type": "title",
+            "text": "第 3 章　主流程"
+          },
+          {
+            "id": "c002",
+            "type": "text",
+            "text": "內文講到技能時，技能名稱是可以點的連結"
+          },
+          {
+            "id": "c003",
+            "type": "button",
+            "text": "/grill-me（技能連結）",
+            "to": {
+              "screen": "s_popup",
+              "state": "正常"
+            }
+          },
+          {
+            "id": "c004",
+            "type": "button",
+            "text": "/新技能（原作者剛加、還沒翻譯）",
+            "to": {
+              "screen": "s_popup",
+              "state": "空的"
+            }
+          }
+        ],
+        "空的": [],
+        "載入中": [],
+        "錯誤": [],
+        "成功": []
+      }
+    },
+    {
+      "id": "s_popup",
+      "name": "技能原文視窗",
+      "states": {
+        "正常": [
+          {
+            "id": "c005",
+            "type": "title",
+            "text": "/grill-me　追問到底"
+          },
+          {
+            "id": "c006",
+            "type": "select",
+            "text": "顯示語言",
+            "example": "中文／English／中英對照（記住上次選的）"
+          },
+          {
+            "id": "c007",
+            "type": "text",
+            "text": "技能說明（一句話）"
+          },
+          {
+            "id": "c008",
+            "type": "list",
+            "text": "技能原文，一段一段（中英對照時左中文、右英文）"
+          },
+          {
+            "id": "c009",
+            "type": "button",
+            "text": "看白話解說頁 →",
+            "to": {
+              "screen": "s_detail",
+              "state": "正常"
+            }
+          },
+          {
+            "id": "c00a",
+            "type": "text",
+            "text": "GitHub 原始檔 ↗（另開分頁，看原作者 GitHub 上的檔案）"
+          },
+          {
+            "id": "c00b",
+            "type": "text",
+            "text": "版本 6634aff"
+          },
+          {
+            "id": "c00c",
+            "type": "button",
+            "text": "✕ 關閉（也可按 Esc 或點視窗外面）",
+            "to": {
+              "screen": "s_chapter",
+              "state": "正常"
+            }
+          }
+        ],
+        "空的": [
+          {
+            "id": "c00d",
+            "type": "title",
+            "text": "/新技能"
+          },
+          {
+            "id": "c00e",
+            "type": "select",
+            "text": "顯示語言",
+            "example": "中文／English／中英對照"
+          },
+          {
+            "id": "c00f",
+            "type": "message",
+            "text": "這個技能還沒有中文翻譯，先顯示英文原文。",
+            "tone": "info"
+          },
+          {
+            "id": "c00g",
+            "type": "list",
+            "text": "英文原文，一段一段"
+          },
+          {
+            "id": "c00h",
+            "type": "button",
+            "text": "看白話解說頁 →",
+            "to": {
+              "screen": "s_detail",
+              "state": "正常"
+            }
+          },
+          {
+            "id": "c00i",
+            "type": "button",
+            "text": "✕ 關閉（也可按 Esc 或點視窗外面）",
+            "to": {
+              "screen": "s_chapter",
+              "state": "正常"
+            }
+          }
+        ],
+        "載入中": [],
+        "錯誤": [
+          {
+            "id": "c00m",
+            "type": "title",
+            "text": "/某個技能"
+          },
+          {
+            "id": "c00n",
+            "type": "message",
+            "text": "找不到這個技能的原文。可以先看白話解說頁。",
+            "tone": "error"
+          },
+          {
+            "id": "c00o",
+            "type": "button",
+            "text": "看白話解說頁 →",
+            "to": {
+              "screen": "s_detail",
+              "state": "正常"
+            }
+          },
+          {
+            "id": "c00p",
+            "type": "button",
+            "text": "✕ 關閉（也可按 Esc 或點視窗外面）",
+            "to": {
+              "screen": "s_chapter",
+              "state": "正常"
+            }
+          }
+        ],
+        "成功": []
+      }
+    },
+    {
+      "id": "s_detail",
+      "name": "白話解說頁",
+      "states": {
+        "正常": [
+          {
+            "id": "c00j",
+            "type": "title",
+            "text": "/grill-me 白話解說"
+          },
+          {
+            "id": "c00k",
+            "type": "text",
+            "text": "這個技能在做什麼、什麼時候用"
+          },
+          {
+            "id": "c00l",
+            "type": "button",
+            "text": "看技能原文",
+            "to": {
+              "screen": "s_popup",
+              "state": "正常"
+            }
+          }
+        ],
+        "空的": [],
+        "載入中": [],
+        "錯誤": [],
+        "成功": []
+      }
+    }
+  ],
+  "note": {
+    "fields": [],
+    "checks": [],
+    "removed": []
+  }
+}
